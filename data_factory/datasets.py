@@ -61,7 +61,9 @@ class ERA5(Dataset):
                 y = np.nan_to_num(y[:, :, :-2])
                 samples.append((x0, x1, y))
             else:
-                x = np.nan_to_num(np.reshape(np.concatenate([x0, x1, y[:, :, -2:]], axis=-1), [-1, 49]))
+                position = self.constant_features.astype(x0.dtype, copy=False)
+                x = np.concatenate([x0, x1, y[:, :, -2:], position], axis=-1)
+                x = np.nan_to_num(np.reshape(x, [-1, 49]), copy=False)
                 y = np.nan_to_num(np.reshape(y[:, :, :-2], [-1, 20]))
                 samples.append((x, y))
         return samples
